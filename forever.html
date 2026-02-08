@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine 🌸</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(to top,#fbc2eb,#a6c1ee);
+            overflow:hidden;
+            position:relative;
+        }
+
+        .container{
+            background:rgba(255,255,255,0.35);
+            backdrop-filter:blur(15px);
+            padding:50px 60px;
+            border-radius:30px;
+            box-shadow:0 10px 40px rgba(0,0,0,0.15);
+            text-align:center;
+            position:relative;
+            z-index:2;
+        }
+
+        h1{
+            color:#ff4e7a;
+            margin-bottom:35px;
+            transition:0.5s;
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:center;
+            gap:40px;
+        }
+
+        button{
+            padding:14px 38px;
+            border-radius:30px;
+            cursor:pointer;
+            font-size:16px;
+            border:none;
+        }
+
+        #yes{
+            background:linear-gradient(45deg,#ff6f91,#ff9472);
+            color:white;
+            box-shadow:0 0 20px rgba(255,111,145,0.6);
+            transition:0.3s;
+        }
+
+        #yes:hover{
+            transform:scale(1.08);
+        }
+
+        #no{
+            background:white;
+            color:#ff6f91;
+            border:2px solid #ff6f91;
+            transition:transform 0.35s ease;
+        }
+
+        .message{
+            margin-top:30px;
+            font-size:18px;
+            color:#ff4e7a;
+            opacity:0;
+            transition:0.6s ease;
+        }
+
+        .show{
+            opacity:1;
+        }
+
+        /* 🌸 Continuous Flower Animation */
+        .flower{
+            position:absolute;
+            font-size:24px;
+            animation:fall linear forwards;
+            pointer-events:none;
+        }
+
+        @keyframes fall{
+            0%{
+                transform:translateY(-10vh) rotate(0deg);
+                opacity:1;
+            }
+            100%{
+                transform:translateY(110vh) rotate(360deg);
+                opacity:0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="title">Will You Be My Valentine? 🌹</h1>
+
+    <div class="buttons">
+        <button id="yes" onclick="love()">Yes 💖</button>
+        <button id="no">No 🙈</button>
+    </div>
+
+    <div id="loveMessage" class="message">
+        오늘부터 우리 이야기 시작이야... 🌸  
+        I promise to stay by your side forever 💕  
+        사랑해 💖
+    </div>
+</div>
+
+<script>
+
+let flowerInterval;
+
+function love(){
+
+    document.getElementById("yes").style.display="none";
+    document.getElementById("no").style.display="none";
+
+    document.getElementById("title").innerHTML="You Said YES 💖✨";
+    document.getElementById("loveMessage").classList.add("show");
+
+    // Start continuous flower rain
+    flowerInterval = setInterval(createFlower, 300); // every 300ms
+}
+
+function createFlower(){
+    let flower=document.createElement("div");
+    flower.className="flower";
+    flower.innerHTML="🌸";
+    flower.style.left=Math.random()*100+"vw";
+    flower.style.animationDuration=(Math.random()*1.5 + 2)+"s";
+    document.body.appendChild(flower);
+
+    // remove flower after animation
+    setTimeout(()=>{
+        flower.remove();
+    },3000);
+}
+
+/* Smooth moving NO button */
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseenter", () => {
+    const moveX = (Math.random()*200)-100;
+    const moveY = (Math.random()*120)-60;
+    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+});
+
+</script>
+
+</body>
+</html>

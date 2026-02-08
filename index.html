@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LoveFlix ❤️</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#000;
+            color:white;
+            overflow-x:hidden;
+            animation:fadeIn 1s ease-in-out;
+        }
+
+        header{
+            display:flex;
+            justify-content:space-between;
+            padding:20px 50px;
+            background:linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            position:absolute;
+            width:100%;
+        }
+
+        header h1{
+            color:#e50914;
+            font-size:30px;
+        }
+
+        .hero{
+            height:100vh;
+            background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") no-repeat center/cover;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            padding-left:60px;
+        }
+
+        .hero h2{
+            font-size:50px;
+            max-width:600px;
+        }
+
+        .btn{
+            margin-top:20px;
+            padding:12px 25px;
+            background:#e50914;
+            color:white;
+            border:none;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#f40612;
+            transform:scale(1.05);
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LoveFlix</h1>
+</header>
+
+<div class="hero">
+    <h2>Our Love Story – Streaming Now 💕</h2>
+    <a href="story.html">
+        <button class="btn">▶ Play</button>
+    </a>
+</div>
+
+</body>
+</html>
